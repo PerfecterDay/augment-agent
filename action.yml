@@ -57,8 +57,10 @@ runs:
       uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
       with:
         node-version: 22
-    - name: Setup Auggie
-      run: npm install -g @augmentcode/auggie
+    - name: Setup Auggie 0.x
+      run: |
+        npm install -g @augmentcode/auggie@0.37.1
+        auggie --version
       shell: bash
     - name: Install Action Dependencies
       run: npm install --production=false
@@ -68,6 +70,7 @@ runs:
       run: npx tsx $GITHUB_ACTION_PATH/src/index.ts
       shell: bash
       env:
+        AUGMENT_DISABLE_AUTO_UPDATE: "1"
         INPUT_AUGMENT_SESSION_AUTH: ${{ inputs.augment_session_auth }}
         INPUT_AUGMENT_API_TOKEN: ${{ inputs.augment_api_token }}
         INPUT_AUGMENT_API_URL: ${{ inputs.augment_api_url }}
